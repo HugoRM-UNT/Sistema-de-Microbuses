@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Micros - Dashboard</title>
+    
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo"><i class='bx bxs-bus'></i></div>
+                <h1>Sistema Micros</h1>
+                <p>Gestión de Transporte</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pages/micros.html" class="nav-item">
+                    <i class='bx bxs-bus'></i>
+                    <span>Gestión de Micros</span>
+                </a>
+                <a href="pages/rutas.html" class="nav-item">
+                    <i class='bx bx-map-alt'></i>
+                    <span>Gestión de Rutas</span>
+                </a>
+                <a href="pages/choferes.html" class="nav-item">
+                    <i class='bx bxs-user-badge'></i>
+                    <span>Gestión de Choferes</span>
+                </a>
+                <a href="pages/registros.html" class="nav-item">
+                    <i class='bx bx-time-five'></i>
+                    <span>Salidas y Entradas</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="overlay" id="overlay"></div>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <button class="btn-menu-toggle" id="menuToggle">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                    <h2>Menú Principal</h2>
+                    <p>Bienvenido al sistema de gestión</p>
+                </div>
+                <div class="header-actions">
+                    <span id="currentDate"></span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <section class="dashboard-cards">
+                    <div class="card fade-in">
+                        <div class="card-stat">
+                            <div class="card-stat-info">
+                                <h3 id="totalMicros">0</h3>
+                                <p>Total Micros</p>
+                            </div>
+                            <div class="card-stat-icon blue">
+                                <i class='bx bxs-bus'></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card fade-in">
+                        <div class="card-stat">
+                            <div class="card-stat-info">
+                                <h3 id="totalRutas">0</h3>
+                                <p>Total Rutas</p>
+                            </div>
+                            <div class="card-stat-icon green">
+                                <i class='bx bx-map-alt'></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card fade-in">
+                        <div class="card-stat">
+                            <div class="card-stat-info">
+                                <h3 id="totalChoferes">0</h3>
+                                <p>Total Choferes</p>
+                            </div>
+                            <div class="card-stat-icon purple">
+                                <i class='bx bxs-user-badge'></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card fade-in">
+                        <div class="card-stat">
+                            <div class="card-stat-info">
+                                <h3 id="salidasHoy">0</h3>
+                                <p>Salidas Hoy</p>
+                            </div>
+                            <div class="card-stat-icon orange">
+                                <i class='bx bx-time-five'></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-cards">
+                    <div class="card fade-in">
+                        <div class="card-stat">
+                            <div class="card-stat-info">
+                                <h3 id="microsActivos">0</h3>
+                                <p>Micros Activos</p>
+                            </div>
+                            <div class="card-stat-icon green">
+                                <i class='bx bxs-check-circle'></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card fade-in">
+                        <div class="card-stat">
+                            <div class="card-stat-info">
+                                <h3 id="microsEnRuta">0</h3>
+                                <p>En Ruta</p>
+                            </div>
+                            <div class="card-stat-icon blue">
+                                <i class='bx bxs-navigation'></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card fade-in">
+                        <div class="card-stat">
+                            <div class="card-stat-info">
+                                <h3 id="microsEnCola">0</h3>
+                                <p>En Cola de Espera</p>
+                            </div>
+                            <div class="card-stat-icon orange">
+                                <i class='bx bxs-hourglass'></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="table-container">
+                    <div class="table-header">
+                        <h3><i class='bx bx-link-external'></i> Accesos Rápidos</h3>
+                    </div>
+                    <div style="padding: 25px;">
+                        <div class="dashboard-cards" style="margin-bottom: 0;">
+                            <a href="pages/micros.html" class="card" style="text-decoration: none;">
+                                <div style="text-align: center;">
+                                    <i class='bx bxs-bus' style="font-size: 3rem; color: #2563eb;"></i>
+                                    <h4 style="margin-top: 10px; color: #1f2937;">Registrar Micro</h4>
+                                    <p style="color: #6b7280; font-size: 0.9rem;">Agregar nuevo vehículo al sistema</p>
+                                </div>
+                            </a>
+                            <a href="pages/rutas.html" class="card" style="text-decoration: none;">
+                                <div style="text-align: center;">
+                                    <i class='bx bx-map-alt' style="font-size: 3rem; color: #10b981;"></i>
+                                    <h4 style="margin-top: 10px; color: #1f2937;">Nueva Ruta</h4>
+                                    <p style="color: #6b7280; font-size: 0.9rem;">Crear nueva ruta de transporte</p>
+                                </div>
+                            </a>
+                            <a href="pages/choferes.html" class="card" style="text-decoration: none;">
+                                <div style="text-align: center;">
+                                    <i class='bx bxs-user-badge' style="font-size: 3rem; color: #8b5cf6;"></i>
+                                    <h4 style="margin-top: 10px; color: #1f2937;">Nuevo Chofer</h4>
+                                    <p style="color: #6b7280; font-size: 0.9rem;">Registrar conductor</p>
+                                </div>
+                            </a>
+                            <a href="pages/registros.html" class="card" style="text-decoration: none;">
+                                <div style="text-align: center;">
+                                    <i class='bx bx-time-five' style="font-size: 3rem; color: #f59e0b;"></i>
+                                    <h4 style="margin-top: 10px; color: #1f2937;">Control de Salidas</h4>
+                                    <p style="color: #6b7280; font-size: 0.9rem;">Registrar entrada/salida</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="table-container mt-20">
+                    <div class="table-header">
+                        <h3><i class='bx bx-info-circle'></i> Acerca del Sistema</h3>
+                    </div>
+                    <div style="padding: 25px;">
+                        <div class="alert alert-info">
+                            <i class='bx bx-bulb'></i>
+                            <div>
+                                <strong>Sistema de Gestión de Transporte Urbano</strong><br>
+                                <small>Plataforma integral para la administración eficiente de flotas de transporte público. 
+                                Gestiona vehículos, rutas, conductores y operaciones diarias en tiempo real.</small>
+                            </div>
+                        </div>
+                        <p style="color: #6b7280; font-size: 0.9rem; margin-top: 15px;">
+                            <strong>Funcionalidades principales:</strong><br>
+                            • Control completo de la flota de vehículos y su estado operativo<br>
+                            • Gestión de rutas y paraderos del sistema de transporte<br>
+                            • Administración de personal y asignación de conductores<br>
+                            • Registro y seguimiento de salidas y llegadas en tiempo real<br>
+                            • Monitoreo de operaciones a través del panel de control
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarEstadisticas();
+            
+            mostrarFechaActual();
+            
+            configurarMenuMovil();
+        });
+
+        async function cargarEstadisticas() {
+            try {
+                const stats = await API.getEstadisticas();
+                
+                animarNumero('totalMicros', stats.totalMicros);
+                animarNumero('totalRutas', stats.totalRutas);
+                animarNumero('totalChoferes', stats.totalChoferes);
+                animarNumero('salidasHoy', stats.salidasHoy);
+                animarNumero('microsActivos', stats.microsActivos);
+                animarNumero('microsEnRuta', stats.microsEnRuta);
+                animarNumero('microsEnCola', stats.microsEnCola);
+                
+            } catch (error) {
+                console.error('Error al cargar estadísticas:', error);
+            }
+        }
+
+        function animarNumero(elementId, finalValue) {
+            const element = document.getElementById(elementId);
+            const duration = 500; // milisegundos
+            const start = 0;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const currentValue = Math.round(start + (finalValue - start) * easeOut);
+                
+                element.textContent = currentValue;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        function mostrarFechaActual() {
+            const opciones = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const fecha = new Date().toLocaleDateString('es-ES', opciones);
+            document.getElementById('currentDate').textContent = fecha;
+        }
+
+        function configurarMenuMovil() {
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            });
+
+            overlay.addEventListener('click', function() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Salidas y Entradas - Sistema de Transporte</title>
+    
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo"><i class='bx bxs-bus'></i></div>
+                <h1>Sistema Micros</h1>
+                <p>Gestión de Transporte</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-item">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="micros.html" class="nav-item">
+                    <i class='bx bxs-bus'></i>
+                    <span>Gestión de Micros</span>
+                </a>
+                <a href="rutas.html" class="nav-item">
+                    <i class='bx bx-map-alt'></i>
+                    <span>Gestión de Rutas</span>
+                </a>
+                <a href="choferes.html" class="nav-item">
+                    <i class='bx bxs-user-badge'></i>
+                    <span>Gestión de Choferes</span>
+                </a>
+                <a href="registros.html" class="nav-item active">
+                    <i class='bx bx-time-five'></i>
+                    <span>Salidas y Entradas</span>
+                </a>
+            </nav>
+        </aside>
+
+        
+        <div class="overlay" id="overlay"></div>
+
+        
+        <main class="main-content">
+            
+            <header class="header">
+                <div class="header-title">
+                    <button class="btn-menu-toggle" id="menuToggle">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                    <h2>Control de Salidas y Entradas</h2>
+                    <p>Registra el movimiento de los micros</p>
+                </div>
+            </header>
+
+            
+            <div class="content-area">
+                
+                <div id="alertContainer"></div>
+
+
+
+                
+                <section class="form-container">
+                    <h3><i class='bx bx-plus-circle'></i> Agregar Micro a la Cola de Espera</h3>
+                    
+                    <form id="encolarForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="selectMicro">Micro *</label>
+                                <select id="selectMicro" required>
+                                    <option value="">Seleccione un micro</option>
+                                    
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="selectChofer">Chofer *</label>
+                                <select id="selectChofer" required>
+                                    <option value="">Seleccione un chofer</option>
+                                    
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="selectRuta">Ruta *</label>
+                                <select id="selectRuta" required>
+                                    <option value="">Seleccione una ruta</option>
+                                    
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">
+                                <i class='bx bx-plus'></i> Agregar a Cola
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Visualización de la Cola de Espera -->
+                <section class="queue-container">
+                    <h3>
+                        <i class='bx bx-timer'></i> Cola de Espera
+                        <span class="badge badge-info" id="colaCount" style="margin-left: 10px;">0</span>
+                    </h3>
+                    
+                    <div class="queue-items" id="queueItems">
+                        
+                    </div>
+                    
+                    
+                    <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="procesarSalida()" id="btnSalida">
+                            <i class='bx bx-log-out'></i> Registrar Salida
+                        </button>
+                        <p style="color: #6b7280; font-size: 0.85rem; margin: auto 0;">
+                            El primer micro de la cola saldrá a su ruta asignada
+                        </p>
+                    </div>
+                </section>
+
+                
+                <section class="table-container">
+                    <div class="table-header">
+                        <h3><i class='bx bx-car'></i> Micros en Ruta</h3>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Micro</th>
+                                    <th>Chofer</th>
+                                    <th>Ruta</th>
+                                    <th>Hora Salida</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="enRutaTableBody">
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="emptyEnRuta" class="text-center" style="padding: 30px; display: none;">
+                        <i class='bx bx-car' style="font-size: 3rem; color: #d1d5db;"></i>
+                        <p style="color: #6b7280; margin-top: 10px;">No hay micros en ruta actualmente</p>
+                    </div>
+                </section>
+
+                    
+                <section class="table-container mt-20">
+                    <div class="table-header">
+                        <h3><i class='bx bx-history'></i> Historial de Registros</h3>
+                        <span id="totalRegistros" style="color: #6b7280;">Total: 0</span>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Micro</th>
+                                    <th>Chofer</th>
+                                    <th>Ruta</th>
+                                    <th>Hora Salida</th>
+                                    <th>Hora Entrada</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historialTableBody">
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="emptyHistorial" class="text-center" style="padding: 30px; display: none;">
+                        <i class='bx bx-history' style="font-size: 3rem; color: #d1d5db;"></i>
+                        <p style="color: #6b7280; margin-top: 10px;">No hay registros en el historial</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    
+    <script src="../js/api.js"></script>
+    <script src="../js/registros.js"></script>
+</body>
+</html>
